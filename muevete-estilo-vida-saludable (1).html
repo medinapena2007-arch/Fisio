@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1C1B2E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Muévete — Tu estilo de vida, tu juego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF9FF;
+  --bg-2:#F1ECFF;
+  --ink:#1C1B2E;
+  --ink-soft:#5B5871;
+  --card:#FFFFFF;
+  --line:rgba(28,27,46,0.09);
+  --coral:#FF5C7A;
+  --coral-deep:#E8425F;
+  --mint:#17C9A8;
+  --mint-deep:#0FA98C;
+  --sun:#FFC83C;
+  --sun-deep:#F0AE12;
+  --sky:#4C8DF6;
+  --sky-deep:#3672D8;
+  --lilac:#8C6FF7;
+  --lilac-deep:#7452E0;
+  --radius-lg:28px;
+  --radius-md:20px;
+  --radius-sm:14px;
+  --shadow:0 10px 30px -12px rgba(28,27,46,0.18);
+  --shadow-lg:0 24px 60px -20px rgba(28,27,46,0.28);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  width:100%;
+  touch-action:manipulation;
+}
+button{touch-action:manipulation;}
+img,svg{touch-action:manipulation;}
+h1,h2,h3,h4,.display{
+  font-family:'Fredoka', system-ui, sans-serif;
+  font-weight:600;
+  margin:0;
+  line-height:1.08;
+}
+p{margin:0;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+img,svg{display:block;max-width:100%;}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px;border-radius:8px;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* ---------- layout shells ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+.section{padding:88px 0;position:relative;}
+.section-head{max-width:640px;margin:0 0 44px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Fredoka';font-weight:600;font-size:13px;letter-spacing:.04em;
+  color:var(--coral-deep);background:rgba(255,92,122,0.12);
+  padding:7px 14px;border-radius:100px;margin-bottom:14px;
+}
+.section-head h2{font-size:clamp(28px,4vw,42px);}
+.section-head p{margin-top:12px;color:var(--ink-soft);font-size:17px;max-width:52ch;}
+
+/* ---------- nav ---------- */
+header.topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(251,249,255,0.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  header.topnav{background:rgba(251,249,255,0.98);}
+}
+.topnav-inner{
+  max-width:1180px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:700;font-size:20px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--coral),var(--sun));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  transform:rotate(-6deg);
+}
+.navlinks{display:flex;gap:4px;list-style:none;margin:0;padding:0;}
+.navlinks button{
+  padding:9px 14px;border-radius:100px;font-size:14.5px;font-weight:600;color:var(--ink-soft);
+  display:flex;align-items:center;gap:6px;transition:.2s;
+}
+.navlinks button:hover{background:var(--bg-2);color:var(--ink);}
+.navlinks button.active{background:var(--ink);color:#fff;}
+.nav-stats{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:600;font-size:14px;}
+.pill{display:flex;align-items:center;gap:5px;background:var(--bg-2);padding:7px 12px;border-radius:100px;}
+.hamburger{display:none;width:42px;height:42px;border-radius:12px;background:var(--bg-2);align-items:center;justify-content:center;font-size:20px;}
+
+/* ---------- Chispa mascot ---------- */
+#chispa-wrap{
+  position:fixed;right:20px;bottom:20px;z-index:200;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+#chispa-bubble{
+  max-width:240px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:18px 18px 4px 18px;
+  font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(8px) scale(.96);transition:.35s cubic-bezier(.2,.8,.3,1.2);
+  pointer-events:none;
+}
+#chispa-bubble.show{opacity:1;transform:translateY(0) scale(1);}
+#chispa-btn{
+  width:60px;height:60px;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%, #FFE7A8, var(--sun) 46%, var(--coral) 100%);
+  box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  animation:float 3.2s ease-in-out infinite;
+}
+#chispa-btn:hover{animation-play-state:paused;transform:scale(1.08) rotate(-6deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@media(prefers-reduced-motion:reduce){#chispa-btn{animation:none;}}
+
+/* ---------- toast / confetti ---------- */
+#toast{
+  position:fixed;top:20px;left:50%;transform:translate(-50%,-140%);
+  background:var(--ink);color:#fff;padding:14px 22px;border-radius:100px;
+  font-family:'Fredoka';font-weight:600;font-size:14.5px;z-index:300;
+  box-shadow:var(--shadow-lg);transition:transform .45s cubic-bezier(.2,.8,.3,1.2);
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+}
+#toast.show{transform:translate(-50%,0);}
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:250;}
+
+/* ================= HERO ================= */
+#inicio{padding-top:56px;overflow:visible;}
+.hero{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;
+  min-height:78vh;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:600;
+  font-size:13px;color:var(--mint-deep);background:rgba(23,201,168,0.13);padding:8px 15px;border-radius:100px;
+}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin-top:18px;letter-spacing:-.01em;}
+.hero h1 .hl{color:var(--coral);position:relative;white-space:nowrap;}
+.hero p.lead{margin-top:18px;font-size:19px;color:var(--ink-soft);max-width:46ch;line-height:1.5;}
+.cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.btn{
+  font-family:'Fredoka';font-weight:600;font-size:16px;padding:16px 26px;border-radius:100px;
+  display:inline-flex;align-items:center;gap:9px;transition:.2s;
+}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 10px 24px -8px rgba(28,27,46,.5);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(28,27,46,.55);}
+.btn-ghost{background:var(--card);border:2px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--ink);}
+.hero-orbit{position:relative;height:480px;}
+.orbit-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff, var(--lilac) 60%, var(--sky) 130%);
+  display:flex;align-items:center;justify-content:center;font-size:84px;
+  box-shadow:var(--shadow-lg);
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.045);}}
+.orbit-item{
+  position:absolute;width:74px;height:74px;border-radius:22px;background:var(--card);
+  box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:32px;
+  animation:orbitfloat 5s ease-in-out infinite;
+}
+@keyframes orbitfloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.stat-strip{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap;}
+.stat-strip .num{font-family:'Fredoka';font-weight:700;font-size:26px;}
+.stat-strip .lab{font-size:12.5px;color:var(--ink-soft);}
+
+/* ================= QUIZ ================= */
+.quiz-shell{
+  background:var(--card);border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);
+  max-width:760px;margin:0 auto;position:relative;overflow:hidden;
+}
+.quiz-progress-track{height:8px;border-radius:100px;background:var(--bg-2);overflow:hidden;margin-bottom:30px;}
+.quiz-progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .4s cubic-bezier(.2,.8,.3,1.2);width:0%;}
+.quiz-meta{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:10px;font-family:'Fredoka';}
+.quiz-q{font-size:clamp(20px,2.6vw,27px);margin-bottom:26px;}
+.quiz-options{display:grid;gap:12px;}
+.quiz-opt{
+  display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:var(--radius-sm);
+  border:2px solid var(--line);text-align:left;font-size:16px;font-weight:600;transition:.18s;
+}
+.quiz-opt .ico{font-size:22px;}
+.quiz-opt:hover{border-color:var(--lilac);background:rgba(140,111,247,.06);transform:translateX(3px);}
+.quiz-opt.picked{border-color:var(--mint);background:rgba(23,201,168,.1);}
+.quiz-result{text-align:center;display:none;}
+.quiz-result.show{display:block;}
+.result-ring{width:180px;height:180px;margin:0 auto 20px;position:relative;}
+.result-ring svg{transform:rotate(-90deg);}
+.result-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:700;font-size:34px;}
+.result-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0;}
+.tag{padding:8px 14px;border-radius:100px;font-size:13px;font-weight:700;font-family:'Fredoka';}
+.tag-green{background:rgba(23,201,168,.14);color:var(--mint-deep);}
+.tag-yellow{background:rgba(255,200,60,.2);color:var(--sun-deep);}
+.tag-blue{background:rgba(76,141,246,.14);color:var(--sky-deep);}
+.result-notes{text-align:left;background:var(--bg-2);border-radius:var(--radius-md);padding:22px;margin-top:18px;}
+.result-notes ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink-soft);line-height:1.7;}
+
+/* ================= CHALLENGES ================= */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.challenge-card{
+  background:var(--card);border-radius:var(--radius-md);padding:26px;box-shadow:var(--shadow);
+  position:relative;border-top:6px solid var(--coral);display:flex;flex-direction:column;gap:12px;min-height:250px;
+}
+.challenge-card .cico{font-size:36px;}
+.challenge-card h3{font-size:18px;}
+.challenge-card p{font-size:14px;color:var(--ink-soft);flex:1;}
+.challenge-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.reward-chip{font-family:'Fredoka';font-weight:700;font-size:13.5px;color:var(--sun-deep);}
+.chk-btn{
+  font-family:'Fredoka';font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:100px;
+  background:var(--ink);color:#fff;
+}
+.chk-btn.done{background:var(--mint);}
+.streak-banner{
+  margin-top:30px;background:linear-gradient(120deg,var(--coral),var(--lilac));color:#fff;
+  border-radius:var(--radius-md);padding:24px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.streak-banner .big{font-family:'Fredoka';font-weight:700;font-size:26px;}
+
+/* ================= BODY MAP ================= */
+.body-layout{display:grid;grid-template-columns:0.85fr 1.15fr;gap:44px;align-items:start;}
+.body-svg-wrap{background:var(--card);border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow);position:sticky;top:100px;}
+.body-hot{cursor:pointer;transition:.2s;}
+.body-hot:hover, .body-hot.active{fill:var(--coral) !important;opacity:.9;}
+.body-info{background:var(--card);border-radius:var(--radius-lg);padding:34px;box-shadow:var(--shadow);min-height:400px;}
+.body-info .bhead{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.body-info .bhead .ic{font-size:36px;}
+.compare-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+.compare-box{border-radius:var(--radius-sm);padding:16px;font-size:13.5px;font-weight:600;}
+.compare-box.bad{background:rgba(255,92,122,.1);color:var(--coral-deep);}
+.compare-box.good{background:rgba(23,201,168,.12);color:var(--mint-deep);}
+.tip-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;}
+.tip-list li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-soft);align-items:flex-start;}
+.tip-list li:before{content:"💪";flex-shrink:0;}
+.body-parts-mobile{display:none;}
+
+/* ================= MYTH GAME ================= */
+.myth-shell{max-width:680px;margin:0 auto;}
+.myth-card{
+  background:var(--card);border-radius:var(--radius-lg);padding:44px;box-shadow:var(--shadow);text-align:center;
+}
+.myth-score{font-family:'Fredoka';font-weight:700;color:var(--ink-soft);font-size:14px;margin-bottom:18px;}
+.myth-statement{font-size:clamp(19px,2.4vw,24px);margin-bottom:30px;min-height:90px;display:flex;align-items:center;justify-content:center;}
+.myth-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.myth-btn{
+  font-family:'Fredoka';font-weight:700;font-size:17px;padding:18px 32px;border-radius:100px;min-width:150px;
+  border:2px solid var(--line);transition:.2s;
+}
+.myth-btn.mito{color:var(--coral-deep);}
+.myth-btn.mito:hover{background:var(--coral);color:#fff;border-color:var(--coral);}
+.myth-btn.real{color:var(--mint-deep);}
+.myth-btn.real:hover{background:var(--mint);color:#fff;border-color:var(--mint);}
+.myth-explain{margin-top:22px;padding:18px;border-radius:var(--radius-sm);background:var(--bg-2);font-size:14.5px;text-align:left;display:none;}
+.myth-explain.show{display:block;}
+.myth-next{margin-top:20px;display:none;}
+.myth-next.show{display:inline-flex;}
+
+/* ================= HEALTHY DAY ================= */
+.day-track{display:flex;gap:10px;justify-content:center;margin-bottom:34px;flex-wrap:wrap;}
+.day-step{
+  padding:8px 16px;border-radius:100px;font-size:13px;font-weight:700;font-family:'Fredoka';
+  background:var(--bg-2);color:var(--ink-soft);
+}
+.day-step.active{background:var(--ink);color:#fff;}
+.day-step.done{background:var(--mint);color:#fff;}
+.day-scene{
+  background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:44px;
+  max-width:720px;margin:0 auto;text-align:center;
+}
+.day-scene .moment{font-size:14px;font-weight:700;color:var(--coral-deep);font-family:'Fredoka';margin-bottom:10px;}
+.day-scene h3{font-size:24px;margin-bottom:26px;}
+.day-choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.day-choice{
+  border:2px solid var(--line);border-radius:var(--radius-md);padding:24px 16px;font-weight:700;font-family:'Fredoka';
+  display:flex;flex-direction:column;align-items:center;gap:10px;transition:.2s;
+}
+.day-choice .ic{font-size:34px;}
+.day-choice:hover{border-color:var(--lilac);transform:translateY(-3px);}
+.day-final{display:none;}
+.day-final.show{display:block;}
+
+/* ================= PLATE ================= */
+.plate-layout{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;}
+.plate-circle{
+  width:340px;height:340px;border-radius:50%;margin:0 auto;background:#fff;box-shadow:var(--shadow-lg);
+  border:10px solid var(--bg-2);position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.plate-empty-msg{color:var(--ink-soft);font-size:13px;font-weight:600;position:absolute;}
+.plate-slice{position:absolute;inset:0;opacity:0;transition:opacity .4s;}
+.plate-slice.on{opacity:1;}
+.food-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.food-opt{
+  background:var(--card);border:2px solid var(--line);border-radius:var(--radius-sm);padding:18px;
+  display:flex;align-items:center;gap:12px;font-weight:700;font-family:'Fredoka';font-size:14.5px;transition:.2s;
+}
+.food-opt .ic{font-size:26px;}
+.food-opt.on{border-color:var(--mint);background:rgba(23,201,168,.1);}
+.plate-msg{margin-top:20px;padding:18px;border-radius:var(--radius-sm);background:var(--bg-2);font-size:14px;display:none;}
+.plate-msg.show{display:block;}
+
+/* ================= ROUTINE ================= */
+.routine-bank{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.routine-chip{
+  background:var(--card);border:2px solid var(--line);border-radius:100px;padding:11px 18px;
+  font-weight:700;font-family:'Fredoka';font-size:14px;display:flex;align-items:center;gap:8px;transition:.2s;
+}
+.routine-chip:hover{border-color:var(--lilac);transform:translateY(-2px);}
+.routine-chip.used{opacity:.35;pointer-events:none;}
+.routine-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.routine-col{background:var(--card);border-radius:var(--radius-md);padding:20px;box-shadow:var(--shadow);min-height:220px;}
+.routine-col h4{font-size:14px;font-family:'Fredoka';color:var(--ink-soft);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.routine-slot{
+  border:2px dashed var(--line);border-radius:var(--radius-sm);padding:14px;min-height:56px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:13px;margin-bottom:10px;
+}
+.routine-slot .placed{background:var(--bg-2);border-radius:12px;padding:10px 14px;font-weight:700;font-family:'Fredoka';color:var(--ink);width:100%;text-align:center;}
+
+/* ================= PROFILE ================= */
+.profile-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;}
+.profile-card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:34px;}
+.avatar-big{
+  width:110px;height:110px;border-radius:50%;margin:0 auto 16px;
+  background:radial-gradient(circle at 35% 30%, #fff, var(--lilac) 60%, var(--sky) 130%);
+  display:flex;align-items:center;justify-content:center;font-size:52px;box-shadow:var(--shadow);
+}
+.level-bar-track{height:12px;border-radius:100px;background:var(--bg-2);overflow:hidden;margin:10px 0 6px;}
+.level-bar-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));border-radius:100px;transition:width .5s;}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.stat-card{background:var(--bg-2);border-radius:var(--radius-sm);padding:18px;text-align:center;}
+.stat-card .n{font-family:'Fredoka';font-weight:700;font-size:26px;}
+.stat-card .l{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+.badge{
+  width:64px;height:64px;border-radius:18px;background:var(--bg-2);display:flex;align-items:center;justify-content:center;
+  font-size:26px;opacity:.3;filter:grayscale(1);position:relative;
+}
+.badge.earned{opacity:1;filter:none;background:linear-gradient(135deg,var(--sun),var(--coral));box-shadow:var(--shadow);}
+
+/* ================= FOOTER ================= */
+footer{padding:50px 0;text-align:center;color:var(--ink-soft);font-size:13.5px;border-top:1px solid var(--line);}
+
+/* ================= responsive ================= */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;text-align:center;}
+  .hero p.lead{margin-left:auto;margin-right:auto;}
+  .cta-row,.stat-strip{justify-content:center;}
+  .hero-orbit{height:340px;order:-1;}
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .body-layout{grid-template-columns:1fr;}
+  .body-svg-wrap{position:static;}
+  .plate-layout{grid-template-columns:1fr;}
+  .profile-grid{grid-template-columns:1fr;}
+  .routine-cols{grid-template-columns:1fr;}
+  .navlinks{display:none;}
+  .hamburger{display:flex;}
+}
+@media(max-width:600px){
+  .section{padding:60px 0;}
+  .grid-4{grid-template-columns:1fr 1fr;}
+  .day-choices{grid-template-columns:1fr;}
+  .food-options{grid-template-columns:1fr;}
+  .quiz-shell,.myth-card,.day-scene{padding:26px 20px;}
+  .compare-row{grid-template-columns:1fr;}
+}
+
+/* mobile bottom nav */
+.bottomnav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:8px 6px calc(env(safe-area-inset-bottom,0px) + 8px);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px);
+}
+@media(max-width:980px){
+  .bottomnav{display:flex;justify-content:space-between;overflow-x:auto;gap:2px;}
+  body{padding-bottom:70px;}
+  #chispa-wrap{bottom:84px;}
+}
+.bottomnav button{
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;
+  color:var(--ink-soft);padding:6px 8px;flex:1;min-width:56px;font-family:'Fredoka';
+}
+.bottomnav button.active{color:var(--coral-deep);}
+.bottomnav .ic{font-size:19px;}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="confetti-canvas"></div>
+<div id="toast"></div>
+
+<header class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="brand-mark">⚡</span>Muévete</div>
+    <ul class="navlinks" id="navlinks">
+      <li><button data-target="inicio" class="active"><span>🏠</span>Inicio</button></li>
+      <li><button data-target="quiz"><span>🎮</span>Mi estilo</button></li>
+      <li><button data-target="cuerpo"><span>🧍</span>Tu cuerpo</button></li>
+      <li><button data-target="retos"><span>🏆</span>Retos</button></li>
+      <li><button data-target="mito"><span>❓</span>Mito o real</button></li>
+      <li><button data-target="dia"><span>🌎</span>Tu día</button></li>
+      <li><button data-target="plato"><span>🥗</span>Tu plato</button></li>
+      <li><button data-target="rutina"><span>🧩</span>Rutina</button></li>
+      <li><button data-target="perfil"><span>📊</span>Progreso</button></li>
+    </ul>
+    <div class="nav-stats">
+      <div class="pill">⭐ <span id="nav-points">0</span></div>
+      <div class="pill">🔥 <span id="nav-streak">0</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="bottomnav" id="bottomnav">
+  <button data-target="inicio" class="active"><span class="ic">🏠</span>Inicio</button>
+  <button data-target="quiz"><span class="ic">🎮</span>Estilo</button>
+  <button data-target="cuerpo"><span class="ic">🧍</span>Cuerpo</button>
+  <button data-target="retos"><span class="ic">🏆</span>Retos</button>
+  <button data-target="mito"><span class="ic">❓</span>Mito</button>
+  <button data-target="dia"><span class="ic">🌎</span>Día</button>
+  <button data-target="plato"><span class="ic">🥗</span>Plato</button>
+  <button data-target="rutina"><span class="ic">🧩</span>Rutina</button>
+  <button data-target="perfil"><span class="ic">📊</span>Progreso</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="section">
+  <div class="wrap hero">
+    <div>
+      <span class="hero-eyebrow">🧑‍⚕️ Un proyecto de estudiantes de Fisioterapia</span>
+      <h1>¿Qué tan <span class="hl">saludable</span><br>es tu estilo de vida?</h1>
+      <p class="lead">Descúbrelo, aprende y crea hábitos que te hagan sentir mejor. Sin sermones, sin letra pequeña — solo tú, tu cuerpo y un montón de retos por desbloquear.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="goTo('quiz')">🚀 ¡Descubrir mi estilo de vida!</button>
+        <button class="btn btn-ghost" onclick="goTo('retos')">🏆 Ver los retos</button>
+      </div>
+      <div class="stat-strip">
+        <div><div class="num">8</div><div class="lab">preguntas rápidas</div></div>
+        <div><div class="num">7</div><div class="lab">zonas del cuerpo</div></div>
+        <div><div class="num">∞</div><div class="lab">niveles por subir</div></div>
+      </div>
+    </div>
+    <div class="hero-orbit" id="hero-orbit">
+      <div class="orbit-center">🧑‍🦱</div>
+      <div class="orbit-item" style="top:2%;left:18%;">🏃</div>
+      <div class="orbit-item" style="top:8%;left:62%;animation-delay:.3s;">🥗</div>
+      <div class="orbit-item" style="top:42%;left:2%;animation-delay:.6s;">💧</div>
+      <div class="orbit-item" style="top:40%;left:80%;animation-delay:.9s;">😴</div>
+      <div class="orbit-item" style="top:74%;left:14%;animation-delay:1.2s;">🧠</div>
+      <div class="orbit-item" style="top:78%;left:64%;animation-delay:1.5s;">📱</div>
+      <div class="orbit-item" style="top:52%;left:38%;animation-delay:1.8s;">🧍</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz" class="section" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto;margin-right:auto;text-align:center;">
+      <span class="eyebrow">🎮 Test interactivo</span>
+      <h2>Descubre tu estilo de vida</h2>
+      <p style="margin-left:auto;margin-right:auto;">8 preguntas rápidas. Responde con honestidad — no hay respuestas malas, solo puntos de partida.</p>
+    </div>
+    <div class="quiz-shell" id="quiz-shell">
+      <div id="quiz-active">
+        <div class="quiz-meta"><span id="quiz-count">Pregunta 1 de 8</span><span id="quiz-pct-label">0%</span></div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-fill"></div></div>
+        <div class="quiz-q" id="quiz-q"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+      </div>
+      <div class="quiz-result" id="quiz-result">
+        <span class="eyebrow">🌟 ¡Vas por buen camino!</span>
+        <div class="result-ring">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle cx="90" cy="90" r="78" fill="none" stroke="var(--bg-2)" stroke-width="16"/>
+            <circle id="ring-fill" cx="90" cy="90" r="78" fill="none" stroke="url(#gradring)" stroke-width="16" stroke-linecap="round" stroke-dasharray="490" stroke-dashoffset="490"/>
+            <defs><linearGradient id="gradring" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5C7A"/><stop offset="100%" stop-color="#FFC83C"/></linearGradient></defs>
+          </svg>
+          <div class="result-pct" id="result-pct">0%</div>
+        </div>
+        <h3 id="result-title" style="font-size:20px;margin-bottom:4px;">Estilo de vida saludable</h3>
+        <div class="result-tags" id="result-tags"></div>
+        <div class="result-notes">
+          <strong style="font-family:'Fredoka';font-size:14.5px;">🟢 Fortalezas</strong>
+          <ul id="result-strengths"></ul>
+          <strong style="font-family:'Fredoka';font-size:14.5px;display:block;margin-top:14px;">🟡 Aspectos por mejorar</strong>
+          <ul id="result-improve"></ul>
+          <strong style="font-family:'Fredoka';font-size:14.5px;display:block;margin-top:14px;">🔵 Recomendación</strong>
+          <ul id="result-reco"></ul>
+        </div>
+        <div class="cta-row" style="justify-content:center;margin-top:26px;">
+          <button class="btn btn-primary" onclick="goTo('retos')">🏆 Ir a los retos</button>
+          <button class="btn btn-ghost" onclick="restartQuiz()">🔁 Repetir test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RETOS ============ -->
+<section id="retos" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">🏆 Misiones</span>
+      <h2>Acepta el reto</h2>
+      <p>Cada reto es una misión. Márcalo cuando lo cumplas hoy y súbele puntos a tu racha.</p>
+    </div>
+    <div class="grid-4" id="challenges-grid"></div>
+    <div class="streak-banner">
+      <div><div style="font-size:13px;opacity:.85;font-weight:600;">Racha saludable</div><div class="big" id="streak-big">🔥 0 días</div></div>
+      <div style="font-size:13.5px;max-width:340px;opacity:.9;">Completa al menos un reto por día para mantener tu racha viva. Chispa te lo va a recordar 👀</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUERPO ============ -->
+<section id="cuerpo" class="section" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">🧍 Fisioterapia en acción</span>
+      <h2>Tu cuerpo habla</h2>
+      <p>Toca una zona del cuerpo y descubre cómo cuidarla. Esto es justo lo que estudiamos en Fisioterapia.</p>
+    </div>
+    <div class="body-layout">
+      <div class="body-svg-wrap">
+        <svg viewBox="0 0 200 420" width="100%" height="420">
+          <ellipse class="body-hot" data-part="cabeza" cx="100" cy="42" rx="30" ry="34" fill="#C9C4F5"/>
+          <rect class="body-hot" data-part="hombros" x="52" y="80" width="96" height="30" rx="14" fill="#B7C9F7"/>
+          <rect class="body-hot" data-part="espalda" x="66" y="112" width="68" height="120" rx="20" fill="#9FD9C9"/>
+          <rect class="body-hot" data-part="piernas" x="72" y="236" width="24" height="120" rx="12" fill="#F7C79F"/>
+          <rect class="body-hot" data-part="piernas" x="104" y="236" width="24" height="120" rx="12" fill="#F7C79F"/>
+          <ellipse class="body-hot" data-part="pies" cx="84" cy="368" rx="18" ry="12" fill="#F5A6B4"/>
+          <ellipse class="body-hot" data-part="pies" cx="116" cy="368" rx="18" ry="12" fill="#F5A6B4"/>
+        </svg>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px;">
+          <button class="routine-chip" onclick="selectBodyPart('cabeza')">🧠 Cabeza</button>
+          <button class="routine-chip" onclick="selectBodyPart('hombros')">💪 Hombros</button>
+          <button class="routine-chip" onclick="selectBodyPart('espalda')">🦴 Espalda</button>
+          <button class="routine-chip" onclick="selectBodyPart('piernas')">🦵 Piernas</button>
+          <button class="routine-chip" onclick="selectBodyPart('pies')">🦶 Pies</button>
+        </div>
+      </div>
+      <div class="body-info" id="body-info"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MITO O REALIDAD ============ -->
+<section id="mito" class="section">
+  <div class="wrap myth-shell">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">❓ Juego rápido</span>
+      <h2>Mito o realidad</h2>
+      <p style="margin-left:auto;margin-right:auto;">Lee la afirmación y decide rápido. Chispa te explica la verdad después de cada respuesta.</p>
+    </div>
+    <div class="myth-card">
+      <div class="myth-score" id="myth-score">Pregunta 1 de 6 · 🏆 0 correctas</div>
+      <div class="myth-statement" id="myth-statement"></div>
+      <div class="myth-btns" id="myth-btns">
+        <button class="myth-btn mito" onclick="answerMyth(false)">MITO ❌</button>
+        <button class="myth-btn real" onclick="answerMyth(true)">REALIDAD ✅</button>
+      </div>
+      <div class="myth-explain" id="myth-explain"></div>
+      <button class="btn btn-primary myth-next" id="myth-next" onclick="nextMyth()">Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TU DÍA ============ -->
+<section id="dia" class="section" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">🌎 Simulación</span>
+      <h2>Tu día saludable</h2>
+      <p style="margin-left:auto;margin-right:auto;">Toma decisiones a lo largo de un día completo y descubre cómo se suman.</p>
+    </div>
+    <div class="day-track" id="day-track"></div>
+    <div class="day-scene" id="day-scene"></div>
+  </div>
+</section>
+
+<!-- ============ ARMA TU PLATO ============ -->
+<section id="plato" class="section">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">🥗 Actividad</span>
+      <h2>Arma tu plato</h2>
+      <p style="margin-left:auto;margin-right:auto;">Elige grupos de alimentos hasta armar un plato equilibrado.</p>
+    </div>
+    <div class="plate-layout">
+      <div>
+        <div class="plate-circle" id="plate-circle">
+          <span class="plate-empty-msg" id="plate-empty-msg">Tu plato está vacío 🍽️</span>
+        </div>
+        <div style="text-align:center;margin-top:16px;font-weight:700;font-family:'Fredoka';color:var(--ink-soft);" id="plate-counter">0 / 5 grupos elegidos</div>
+      </div>
+      <div>
+        <div class="food-options" id="food-options"></div>
+        <div class="plate-msg" id="plate-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSTRUYE TU RUTINA ============ -->
+<section id="rutina" class="section" style="background:var(--bg-2);">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">🧩 Arma tu día ideal</span>
+      <h2>Construye tu rutina</h2>
+      <p style="margin-left:auto;margin-right:auto;">Toca un hábito y luego el momento del día donde quieras colocarlo.</p>
+    </div>
+    <div class="routine-bank" id="routine-bank"></div>
+    <div class="routine-cols" id="routine-cols">
+      <div class="routine-col"><h4>🌅 Mañana</h4><div class="routine-slot" data-col="manana">Toca aquí para colocar</div><div class="routine-slot" data-col="manana">+ otro hábito</div></div>
+      <div class="routine-col"><h4>☀️ Tarde</h4><div class="routine-slot" data-col="tarde">Toca aquí para colocar</div><div class="routine-slot" data-col="tarde">+ otro hábito</div></div>
+      <div class="routine-col"><h4>🌙 Noche</h4><div class="routine-slot" data-col="noche">Toca aquí para colocar</div><div class="routine-slot" data-col="noche">+ otro hábito</div></div>
+    </div>
+    <div style="text-align:center;margin-top:26px;">
+      <button class="btn btn-primary" onclick="finishRoutine()">✨ Guardar mi rutina</button>
+    </div>
+    <div id="routine-final" style="display:none;text-align:center;margin-top:22px;font-family:'Fredoka';font-weight:700;font-size:18px;color:var(--mint-deep);">✨ ¡Esta es tu rutina saludable! +40 puntos</div>
+  </div>
+</section>
+
+<!-- ============ PERFIL ============ -->
+<section id="perfil" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">📊 Tu progreso</span>
+      <h2>Perfil y progreso</h2>
+      <p>Todo lo que has ganado explorando el sitio, en un solo lugar.</p>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-card" style="text-align:center;">
+        <div class="avatar-big">🧑‍🚀</div>
+        <h3 id="profile-level" style="font-size:20px;">Nivel 1 — Explorador saludable</h3>
+        <div class="level-bar-track"><div class="level-bar-fill" id="level-fill" style="width:0%;"></div></div>
+        <div style="font-size:12.5px;color:var(--ink-soft);" id="level-sub">0 / 100 XP para el siguiente nivel</div>
+      </div>
+      <div class="profile-card">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="n" id="p-points">0</div><div class="l">⭐ Puntos</div></div>
+          <div class="stat-card"><div class="n" id="p-streak">0</div><div class="l">🔥 Racha</div></div>
+          <div class="stat-card"><div class="n" id="p-challenges">0/4</div><div class="l">🏆 Retos</div></div>
+          <div class="stat-card"><div class="n" id="p-badges">0/6</div><div class="l">🎖️ Insignias</div></div>
+        </div>
+        <div style="margin-top:22px;">
+          <strong style="font-family:'Fredoka';font-size:14.5px;">Insignias</strong>
+          <div class="badges-row" id="badges-row"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con 💜 por un equipo de estudiantes de Fisioterapia · Campaña de estilos de vida saludable para adolescentes
+</footer>
+
+<div id="chispa-wrap">
+  <div id="chispa-bubble"></div>
+  <button id="chispa-btn" aria-label="Chispa, tu compañero de bienestar" onclick="chispaClick()">✨</button>
+</div>
+
+<script>
+/* ===================== STATE (en memoria, sin localStorage) ===================== */
+const state = {
+  points: 0,
+  streak: 4,
+  challengesDone: {hidratacion:false, movimiento:false, descanso:false, bienestar:false},
+  badges: {madrugador:false, hidratado:false, curioso:false, equilibrado:false, constante:false, explorador:false},
+  quizAnswers: [],
+  mythIndex: 0,
+  mythCorrect: 0,
+  dayIndex: 0,
+  dayChoices: [],
+  plateSelected: [],
+  routineAssigned: {} // slotKey -> chip label
+};
+
+/* ===================== NAV ===================== */
+const sections = ['inicio','quiz','cuerpo','retos','mito','dia','plato','rutina','perfil'];
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.querySelectorAll('.navlinks button, .bottomnav button').forEach(btn=>{
+  btn.addEventListener('click', ()=> goTo(btn.dataset.target));
+});
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = e.target.id;
+      document.querySelectorAll('.navlinks button, .bottomnav button').forEach(b=>{
+        b.classList.toggle('active', b.dataset.target === id);
+      });
+    }
+  });
+}, {threshold:0.4, rootMargin:'-80px 0px -40% 0px'});
+sections.forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); });
+
+/* reveal on scroll */
+const revealIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+}, {threshold:0.15});
+document.querySelectorAll('.section').forEach(s=>{ s.classList.add('reveal'); revealIO.observe(s); });
+
+/* ===================== TOAST + CONFETTI ===================== */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+function addPoints(n, reason){
+  state.points += n;
+  showToast(`⭐ +${n} puntos — ${reason}`);
+  fireConfetti();
+  updateNavStats();
+  updateProfile();
+  checkBadges();
+}
+function fireConfetti(){
+  const canvas = document.getElementById('confetti-canvas');
+  const colors = ['#FF5C7A','#FFC83C','#17C9A8','#4C8DF6','#8C6FF7'];
+  for(let i=0;i<26;i++){
+    const p = document.createElement('div');
+    const size = 6+Math.random()*6;
+    p.style.cssText = `position:fixed;top:-20px;left:${Math.random()*100}vw;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'3px'};
+      z-index:260;pointer-events:none;opacity:.95;`;
+    canvas.appendChild(p);
+    const duration = 1600+Math.random()*900;
+    const drift = (Math.random()-0.5)*160;
+    p.animate([
+      {transform:'translate(0,0) rotate(0deg)', opacity:1},
+      {transform:`translate(${drift}px, 100vh) rotate(${360+Math.random()*360}deg)`, opacity:0}
+    ], {duration, easing:'cubic-bezier(.2,.6,.4,1)'});
+    setTimeout(()=>p.remove(), duration+50);
+  }
+}
+function updateNavStats(){
+  document.getElementById('nav-points').textContent = state.points;
+  document.getElementById('nav-streak').textContent = state.streak;
+}
+
+/* ===================== CHISPA ===================== */
+const chispaLines = [
+  "¡Hola! Soy Chispa ✨ Estoy aquí para acompañarte en tu camino saludable.",
+  "Recuerda tomar agua, tu cuerpo te lo va a agradecer 💧",
+  "Un pequeño paso hoy es un gran hábito mañana 🌱",
+  "¿Ya hiciste una pausa activa? Tu espalda te lo agradece 🦴",
+  "¡Vas muy bien! Sigue explorando el sitio para ganar más puntos ⭐",
+  "El descanso también es parte de cuidarte 😴",
+  "No busco que seas perfecto, solo que te sientas mejor 💜"
+];
+function chispaClick(){
+  const bubble = document.getElementById('chispa-bubble');
+  bubble.textContent = chispaLines[Math.floor(Math.random()*chispaLines.length)];
+  bubble.classList.add('show');
+  clearTimeout(window.__chispaTimer);
+  window.__chispaTimer = setTimeout(()=> bubble.classList.remove('show'), 4200);
+}
+setTimeout(chispaClick, 1800);
+
+/* ===================== QUIZ ===================== */
+const quizData = [
+  {q:"¿Cuántas horas duermes normalmente?", opts:[
+    {ic:"😴", t:"Menos de 6 horas", v:0},
+    {ic:"🙂", t:"Entre 6 y 8 horas", v:1},
+    {ic:"🌙", t:"Más de 8 horas", v:2}]},
+  {q:"¿Cuánto tiempo haces actividad física?", opts:[
+    {ic:"🛋️", t:"Casi nunca", v:0},
+    {ic:"🚶", t:"Algunas veces", v:1},
+    {ic:"🏃", t:"Frecuentemente", v:2}]},
+  {q:"¿Cuánta agua tomas durante el día?", opts:[
+    {ic:"💧", t:"Muy poca", v:0},
+    {ic:"💧💧", t:"Una cantidad moderada", v:1},
+    {ic:"💧💧💧", t:"Bastante", v:2}]},
+  {q:"¿Cuánto tiempo pasas frente a pantallas fuera del estudio?", opts:[
+    {ic:"📱📱📱", t:"Mucho", v:0},
+    {ic:"📱📱", t:"Moderado", v:1},
+    {ic:"📱", t:"Poco", v:2}]},
+  {q:"¿Cómo manejas normalmente el estrés?", opts:[
+    {ic:"😣", t:"Me cuesta manejarlo", v:0},
+    {ic:"😐", t:"A veces puedo manejarlo", v:1},
+    {ic:"😌", t:"Tengo estrategias que me ayudan", v:2}]},
+  {q:"¿Con qué frecuencia comes frutas o verduras?", opts:[
+    {ic:"🍟", t:"Casi nunca", v:0},
+    {ic:"🥗", t:"Algunas veces por semana", v:1},
+    {ic:"🥦", t:"Casi todos los días", v:2}]},
+  {q:"¿Cómo describirías tu postura mientras estudias?", opts:[
+    {ic:"🙇", t:"Encorvada, sin pausas", v:0},
+    {ic:"🧍", t:"Intento cuidarla a veces", v:1},
+    {ic:"🧘", t:"Cuido mi postura y hago pausas", v:2}]},
+  {q:"¿Qué tan conectado te sientes con tus amigos o familia?", opts:[
+    {ic:"😶", t:"Poco, casi no hablamos", v:0},
+    {ic:"🙂", t:"A veces compartimos tiempo", v:1},
+    {ic:"🤗", t:"Muy conectado, comparto seguido", v:2}]}
+];
+let quizStep = 0;
+function renderQuiz(){
+  const item = quizData[quizStep];
+  document.getElementById('quiz-count').textContent = `Pregunta ${quizStep+1} de ${quizData.length}`;
+  document.getElementById('quiz-pct-label').textContent = Math.round((quizStep/quizData.length)*100)+'%';
+  document.getElementById('quiz-fill').style.width = (quizStep/quizData.length*100)+'%';
+  document.getElementById('quiz-q').textContent = item.q;
+  const opt = document.getElementById('quiz-options');
+  opt.innerHTML = '';
+  item.opts.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.innerHTML = `<span class="ico">${o.ic}</span><span>${o.t}</span>`;
+    b.onclick = ()=> pickQuiz(o.v);
+    opt.appendChild(b);
+  });
+}
+function pickQuiz(v){
+  state.quizAnswers[quizStep] = v;
+  quizStep++;
+  if(quizStep < quizData.length){
+    renderQuiz();
+  } else {
+    finishQuiz();
+  }
+}
+function finishQuiz(){
+  document.getElementById('quiz-active').style.display='none';
+  const result = document.getElementById('quiz-result');
+  result.classList.add('show');
+  const max = quizData.length*2;
+  const sum = state.quizAnswers.reduce((a,b)=>a+b,0);
+  const pct = Math.round((sum/max)*100);
+  document.getElementById('quiz-fill').style.width='100%';
+  animateRing(pct);
+  let title = "Estás construyendo buenos hábitos";
+  if(pct>=80) title = "¡Tu estilo de vida está muy equilibrado!";
+  else if(pct>=55) title = "Vas por muy buen camino";
+  else title = "Aquí empieza tu mejora, ¡vamos!";
+  document.getElementById('result-title').textContent = title;
+
+  const tags = document.getElementById('result-tags');
+  tags.innerHTML = '';
+  const tagList = pct>=70 ? ['🟢 Constante','🟡 Puedes afinar detalles'] : pct>=45 ? ['🟡 En construcción','🔵 Buen punto de partida'] : ['🔵 Todo un mundo por ganar'];
+  tagList.forEach(t=>{
+    const cls = t.startsWith('🟢')?'tag-green':t.startsWith('🟡')?'tag-yellow':'tag-blue';
+    const s = document.createElement('span'); s.className='tag '+cls; s.textContent=t.slice(2);
+    tags.appendChild(s);
+  });
+
+  const labels = ["sueño","actividad física","hidratación","uso de pantallas","manejo del estrés","alimentación","postura","conexión social"];
+  const strengths = [], improve = [];
+  state.quizAnswers.forEach((v,i)=>{ if(v===2) strengths.push(labels[i]); if(v===0) improve.push(labels[i]); });
+  document.getElementById('result-strengths').innerHTML = strengths.length ? strengths.map(s=>`<li>Tu ${s} va muy bien.</li>`).join('') : '<li>Cada punto es una oportunidad para crecer, ¡y eso también cuenta!</li>';
+  document.getElementById('result-improve').innerHTML = improve.length ? improve.map(s=>`<li>Podrías darle un poco más de atención a tu ${s}.</li>`).join('') : '<li>No hay grandes pendientes, ¡sigue así!</li>';
+  document.getElementById('result-reco').innerHTML = `<li>Explora la sección de <strong>Retos</strong> para convertir esto en acción real, un paso a la vez.</li>`;
+
+  addPoints(30, "test completado");
+  state.badges.curioso = true;
+}
+function animateRing(pct){
+  const circle = document.getElementById('ring-fill');
+  const circumference = 2*Math.PI*78;
+  const offset = circumference - (pct/100)*circumference;
+  circle.style.transition='stroke-dashoffset 1.1s cubic-bezier(.2,.8,.3,1)';
+  setTimeout(()=> circle.style.strokeDashoffset = offset, 80);
+  let cur=0;
+  const t=setInterval(()=>{ cur++; document.getElementById('result-pct').textContent = Math.min(cur,pct)+'%'; if(cur>=pct) clearInterval(t); }, 14);
+}
+function restartQuiz(){
+  quizStep=0; state.quizAnswers=[];
+  document.getElementById('quiz-active').style.display='block';
+  document.getElementById('quiz-result').classList.remove('show');
+  renderQuiz();
+}
+renderQuiz();
+
+/* ===================== RETOS ===================== */
+const challenges = [
+  {key:'hidratacion', ic:'💧', title:'Reto hidratación', text:'Haz que el agua sea parte de tu día. Toma agua regularmente durante el día.', reward:50, star:'⭐'},
+  {key:'movimiento', ic:'🏃', title:'Reto movimiento', text:'30 minutos para activar tu cuerpo. Realiza actividad física durante al menos 30 minutos.', reward:100, star:'🔥'},
+  {key:'descanso', ic:'😴', title:'Reto descanso', text:'Desconecta para descansar. Evita pantallas 30 minutos antes de dormir.', reward:75, star:'⭐'},
+  {key:'bienestar', ic:'🧠', title:'Reto bienestar', text:'10 minutos para ti. Realiza una actividad que ayude a tu bienestar emocional.', reward:50, star:'💎'}
+];
+function renderChallenges(){
+  const grid = document.getElementById('challenges-grid');
+  grid.innerHTML='';
+  challenges.forEach(c=>{
+    const done = state.challengesDone[c.key];
+    const card = document.createElement('div');
+    card.className='challenge-card';
+    card.style.borderTopColor = done ? 'var(--mint)' : 'var(--coral)';
+    card.innerHTML = `
+      <div class="cico">${c.ic}</div>
+      <h3>${c.title}</h3>
+      <p>${c.text}</p>
+      <div class="challenge-foot">
+        <span class="reward-chip">${c.star} +${c.reward} pts</span>
+        <button class="chk-btn ${done?'done':''}" data-key="${c.key}">${done?'✓ Hecho':'Marcar'}</button>
+      </div>`;
+    card.querySelector('.chk-btn').onclick = ()=> completeChallenge(c);
+    grid.appendChild(card);
+  });
+  document.getElementById('streak-big').textContent = `🔥 ${state.streak} días`;
+}
+function completeChallenge(c){
+  if(state.challengesDone[c.key]) return;
+  state.challengesDone[c.key] = true;
+  addPoints(c.reward, c.title);
+  renderChallenges();
+  const allDone = Object.values(state.challengesDone).every(Boolean);
+  if(allDone){ state.streak++; state.badges.constante = true; showToast('🔥 ¡Racha +1! Completaste todos los retos de hoy'); }
+  updateProfile();
+}
+renderChallenges();
+
+/* ===================== TU CUERPO HABLA ===================== */
+const bodyData = {
+  cabeza:{ic:'🧠', title:'Cabeza y cuello', q:'¿Pasas horas mirando el celular con el cuello inclinado?',
+    bad:'❌ Cuello hacia abajo por horas seguidas', good:'✅ Pantalla a la altura de los ojos + pausas',
+    tips:['Sube el celular a la altura de tus ojos.','Haz pausas para estirar el cuello.','Evita mirar hacia abajo por periodos largos.']},
+  hombros:{ic:'💪', title:'Hombros', q:'¿Sientes tensión en los hombros al final del día?',
+    bad:'❌ Hombros elevados y tensos todo el día', good:'✅ Hombros relajados + estiramientos cortos',
+    tips:['Relaja los hombros conscientemente varias veces al día.','Estira brazos y hombros cada hora.','Evita cargar mochilas muy pesadas de un solo lado.']},
+  espalda:{ic:'🦴', title:'Espalda', q:'¿Pasas mucho tiempo sentado?',
+    bad:'❌ Mala postura + poco movimiento', good:'✅ Buena postura + pausas activas + movimiento',
+    tips:['Cambia de posición regularmente.','Realiza pausas activas cada hora.','Evita permanecer sentado por demasiado tiempo.','Mantén una postura cómoda y erguida.']},
+  piernas:{ic:'🦵', title:'Piernas', q:'¿Pasas el día sin moverte casi nada?',
+    bad:'❌ Piernas quietas por horas', good:'✅ Caminar, estirar y moverte seguido',
+    tips:['Camina un poco cada hora.','Estira tus piernas al levantarte.','Evita cruzar las piernas por mucho tiempo.']},
+  pies:{ic:'🦶', title:'Pies', q:'¿Usas calzado cómodo la mayoría del tiempo?',
+    bad:'❌ Calzado incómodo, poco apoyo', good:'✅ Calzado cómodo + estiramientos de pie',
+    tips:['Elige calzado cómodo para el día a día.','Estira la planta del pie de vez en cuando.','Camina descalzo en superficies seguras cuando puedas.']}
+};
+function selectBodyPart(part){
+  document.querySelectorAll('.body-hot').forEach(el=>el.classList.toggle('active', el.dataset.part===part));
+  const d = bodyData[part];
+  document.getElementById('body-info').innerHTML = `
+    <div class="bhead"><span class="ic">${d.ic}</span><h3>${d.title}</h3></div>
+    <p style="font-weight:700;color:var(--ink-soft);">${d.q}</p>
+    <div class="compare-row">
+      <div class="compare-box bad">${d.bad}</div>
+      <div class="compare-box good">${d.good}</div>
+    </div>
+    <ul class="tip-list">${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  if(!window.__bodyVisited) window.__bodyVisited = new Set();
+  window.__bodyVisited.add(part);
+  if(window.__bodyVisited.size===5 && !state.badges.explorador){
+    state.badges.explorador = true;
+    addPoints(20,'exploraste todo el cuerpo');
+  }
+}
+document.querySelectorAll('.body-hot').forEach(el=> el.addEventListener('click', ()=> selectBodyPart(el.dataset.part)));
+selectBodyPart('espalda');
+
+/* ===================== MITO O REALIDAD ===================== */
+const mythData = [
+  {s:"Si sudo mucho, significa que estoy quemando más grasa.", real:false, exp:"Sudar es solo la forma en que tu cuerpo regula la temperatura, no mide cuánta grasa quemas."},
+  {s:"Dormir bien mejora tu capacidad de concentración.", real:true, exp:"El sueño es clave para la memoria, el ánimo y la concentración."},
+  {s:"Estirar antes de dormir puede ayudarte a relajarte.", real:true, exp:"Estirar suavemente antes de dormir puede reducir la tensión muscular y ayudar a relajar el cuerpo."},
+  {s:"Tomar agua fría quema más calorías que el agua normal.", real:false, exp:"La diferencia calórica es tan mínima que no representa un cambio real en tu cuerpo."},
+  {s:"Sentarte con buena postura reduce el dolor de espalda.", real:true, exp:"Una postura adecuada reduce la carga sobre la columna y los músculos de la espalda."},
+  {s:"Hacer mucho ejercicio en un solo día compensa una semana sin moverte.", real:false, exp:"El cuerpo responde mejor a la actividad constante que a esfuerzos intensos y aislados."}
+];
+function renderMyth(){
+  const m = mythData[state.mythIndex];
+  document.getElementById('myth-score').textContent = `Pregunta ${state.mythIndex+1} de ${mythData.length} · 🏆 ${state.mythCorrect} correctas`;
+  document.getElementById('myth-statement').textContent = m.s;
+  document.getElementById('myth-explain').classList.remove('show');
+  document.getElementById('myth-next').classList.remove('show');
+  document.getElementById('myth-btns').style.display='flex';
+}
+function answerMyth(choseReal){
+  const m = mythData[state.mythIndex];
+  const correct = choseReal === m.real;
+  if(correct) state.mythCorrect++;
+  const explain = document.getElementById('myth-explain');
+  explain.innerHTML = `<strong>${correct?'✅ ¡Correcto!':'💡 Casi'}</strong> — La respuesta es <strong>${m.real?'REALIDAD':'MITO'}</strong>. ${m.exp}`;
+  explain.classList.add('show');
+  document.getElementById('myth-btns').style.display='none';
+  document.getElementById('myth-next').classList.add('show');
+  if(correct) fireConfetti();
+}
+function nextMyth(){
+  state.mythIndex++;
+  if(state.mythIndex < mythData.length){
+    renderMyth();
+  } else {
+    document.querySelector('.myth-card').innerHTML = `
+      <span class="eyebrow">🏆 Resultado final</span>
+      <h3 style="font-size:26px;margin:14px 0;">${state.mythCorrect}/${mythData.length} respuestas correctas</h3>
+      <p style="color:var(--ink-soft);margin-bottom:22px;">¡Buen trabajo separando mitos de realidades!</p>
+      <button class="btn btn-primary" onclick="restartMyth()">🔁 Jugar de nuevo</button>`;
+    addPoints(state.mythCorrect*10, 'juego de mitos');
+  }
+}
+function restartMyth(){
+  state.mythIndex=0; state.mythCorrect=0;
+  document.querySelector('.myth-card').innerHTML = `
+    <div class="myth-score" id="myth-score"></div>
+    <div class="myth-statement" id="myth-statement"></div>
+    <div class="myth-btns" id="myth-btns">
+      <button class="myth-btn mito" onclick="answerMyth(false)">MITO ❌</button>
+      <button class="myth-btn real" onclick="answerMyth(true)">REALIDAD ✅</button>
+    </div>
+    <div class="myth-explain" id="myth-explain"></div>
+    <button class="btn btn-primary myth-next" id="myth-next" onclick="nextMyth()">Siguiente →</button>`;
+  renderMyth();
+}
+renderMyth();
+
+/* ===================== TU DÍA SALUDABLE ===================== */
+const dayData = [
+  {moment:'🌅 MAÑANA', q:'¿Cómo empiezas tu día?', a:{ic:'🥤',t:'Tomar agua y desayunar',good:true}, b:{ic:'🍩',t:'Saltarme el desayuno',good:false}},
+  {moment:'🏫 MEDIODÍA', q:'¿Qué eliges para comer?', a:{ic:'🥗',t:'Una comida equilibrada',good:true}, b:{ic:'🍟',t:'Comida ultraprocesada',good:false}},
+  {moment:'☀️ TARDE', q:'¿Qué haces después de estudiar?', a:{ic:'🏃',t:'Salir a moverte',good:true}, b:{ic:'📱',t:'Pasar varias horas sentado',good:false}},
+  {moment:'🌙 NOCHE', q:'¿Qué haces antes de dormir?', a:{ic:'😴',t:'Prepararme para descansar',good:true}, b:{ic:'📱',t:'Seguir usando el celular',good:false}}
+];
+function renderDayTrack(){
+  const track = document.getElementById('day-track');
+  track.innerHTML='';
+  dayData.forEach((d,i)=>{
+    const s = document.createElement('span');
+    s.className = 'day-step' + (i===state.dayIndex?' active':'') + (i<state.dayIndex?' done':'');
+    s.textContent = d.moment.split(' ')[1];
+    track.appendChild(s);
+  });
+}
+function renderDayScene(){
+  if(state.dayIndex >= dayData.length){ finishDay(); return; }
+  renderDayTrack();
+  const d = dayData[state.dayIndex];
+  const scene = document.getElementById('day-scene');
+  scene.innerHTML = `
+    <div class="moment">${d.moment}</div>
+    <h3>${d.q}</h3>
+    <div class="day-choices">
+      <button class="day-choice" data-good="${d.a.good}"><span class="ic">${d.a.ic}</span>${d.a.t}</button>
+      <button class="day-choice" data-good="${d.b.good}"><span class="ic">${d.b.ic}</span>${d.b.t}</button>
+    </div>`;
+  scene.querySelectorAll('.day-choice').forEach(btn=>{
+    btn.onclick = ()=>{ state.dayChoices.push(btn.dataset.good==='true'); state.dayIndex++; renderDayScene(); };
+  });
+}
+function finishDay(){
+  const goodCount = state.dayChoices.filter(Boolean).length;
+  const score = Math.round((goodCount/dayData.length)*100);
+  renderDayTrack();
+  document.getElementById('day-scene').innerHTML = `
+    <div class="day-final show">
+      <span class="eyebrow">⭐ Resultado del día</span>
+      <h3 style="font-size:30px;margin:14px 0;">Tu día obtuvo ${score}/100</h3>
+      <p style="color:var(--ink-soft);max-width:46ch;margin:0 auto 20px;">Cada decisión suma. Aquí no hay días perfectos, solo días donde vas aprendiendo un poco más sobre ti.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="restartDay()">🔁 Vivir otro día</button>
+      </div>
+    </div>`;
+  addPoints(Math.round(score/2), 'simulación de tu día');
+}
+function restartDay(){ state.dayIndex=0; state.dayChoices=[]; renderDayScene(); }
+renderDayScene();
+
+/* ===================== ARMA TU PLATO ===================== */
+const foodGroups = [
+  {key:'verduras', ic:'🥦', label:'Verduras', color:'#17C9A8'},
+  {key:'frutas', ic:'🍎', label:'Frutas', color:'#FF5C7A'},
+  {key:'cereales', ic:'🍚', label:'Cereales', color:'#FFC83C'},
+  {key:'proteinas', ic:'🥚', label:'Proteínas', color:'#4C8DF6'},
+  {key:'grasas', ic:'🥑', label:'Grasas saludables', color:'#8C6FF7'}
+];
+function renderFoodOptions(){
+  const wrap = document.getElementById('food-options');
+  wrap.innerHTML='';
+  foodGroups.forEach((f,i)=>{
+    const on = state.plateSelected.includes(f.key);
+    const b = document.createElement('button');
+    b.className = 'food-opt' + (on?' on':'');
+    b.innerHTML = `<span class="ic">${f.ic}</span>${f.label}`;
+    b.onclick = ()=> toggleFood(f.key);
+    wrap.appendChild(b);
+  });
+  document.getElementById('plate-counter').textContent = `${state.plateSelected.length} / 5 grupos elegidos`;
+  const circle = document.getElementById('plate-circle');
+  document.querySelectorAll('.plate-slice').forEach(s=>s.remove());
+  document.getElementById('plate-empty-msg').style.display = state.plateSelected.length? 'none':'block';
+  const n = foodGroups.length;
+  state.plateSelected.forEach((key)=>{
+    const idx = foodGroups.findIndex(f=>f.key===key);
+    const f = foodGroups[idx];
+    const angle = (360/n)*idx;
+    const slice = document.createElement('div');
+    slice.className='plate-slice on';
+    slice.style.cssText = `background:conic-gradient(from ${angle}deg, ${f.color} 0deg ${360/n}deg, transparent ${360/n}deg 360deg);`;
+    circle.appendChild(slice);
+  });
+  const msg = document.getElementById('plate-msg');
+  if(state.plateSelected.length===5){
+    msg.className='plate-msg show';
+    msg.innerHTML = `<strong>¡Buen trabajo! 🥳</strong><br>Tu plato combina energía (cereales), reparación muscular (proteínas), vitaminas (frutas y verduras) y grasas buenas para tu cerebro y articulaciones. Así se ve un plato equilibrado.`;
+    if(!window.__plateRewarded){ window.__plateRewarded = true; addPoints(40, 'plato equilibrado'); state.badges.equilibrado = true; }
+  } else {
+    msg.classList.remove('show');
+  }
+}
+function toggleFood(key){
+  const idx = state.plateSelected.indexOf(key);
+  if(idx>-1) state.plateSelected.splice(idx,1); else state.plateSelected.push(key);
+  renderFoodOptions();
+}
+renderFoodOptions();
+
+/* ===================== CONSTRUYE TU RUTINA ===================== */
+const routineChips = [
+  {key:'agua', ic:'💧', label:'Hidratación'},
+  {key:'comida', ic:'🥗', label:'Alimentación'},
+  {key:'mover', ic:'🏃', label:'Movimiento'},
+  {key:'dormir', ic:'😴', label:'Sueño'},
+  {key:'mente', ic:'🧠', label:'Bienestar'},
+  {key:'pantalla', ic:'📵', label:'Descanso de pantallas'}
+];
+let selectedChip = null;
+function renderRoutineBank(){
+  const bank = document.getElementById('routine-bank');
+  bank.innerHTML='';
+  routineChips.forEach(c=>{
+    const used = Object.values(state.routineAssigned).includes(c.key);
+    const b = document.createElement('button');
+    b.className='routine-chip'+(used?' used':'');
+    b.innerHTML = `${c.ic} ${c.label}`;
+    b.onclick = ()=>{ if(used) return; selectedChip = c.key; showToast(`Elegiste ${c.ic} ${c.label} — ahora toca un momento del día`); };
+    bank.appendChild(b);
+  });
+}
+function bindRoutineSlots(){
+  document.querySelectorAll('.routine-slot').forEach((slot,i)=>{
+    slot.dataset.slotId = slot.dataset.col+'-'+i;
+    slot.onclick = ()=>{
+      if(!selectedChip){ showToast('Primero elige un hábito arriba 👆'); return; }
+      if(state.routineAssigned[slot.dataset.slotId]) return;
+      const chip = routineChips.find(c=>c.key===selectedChip);
+      state.routineAssigned[slot.dataset.slotId] = chip.key;
+      slot.innerHTML = `<div class="placed">${chip.ic} ${chip.label}</div>`;
+      selectedChip = null;
+      renderRoutineBank();
+    };
+  });
+}
+function finishRoutine(){
+  const count = Object.keys(state.routineAssigned).length;
+  if(count < 3){ showToast('Coloca al menos 3 hábitos en tu rutina 🧩'); return; }
+  document.getElementById('routine-final').style.display='block';
+  addPoints(40, 'rutina construida');
+}
+renderRoutineBank();
+bindRoutineSlots();
+
+/* ===================== PERFIL ===================== */
+const badgeDefs = [
+  {key:'madrugador', ic:'🌅', label:'Madrugador'},
+  {key:'hidratado', ic:'💧', label:'Hidratado'},
+  {key:'curioso', ic:'🔍', label:'Curioso'},
+  {key:'equilibrado', ic:'🥗', label:'Equilibrado'},
+  {key:'constante', ic:'🔥', label:'Constante'},
+  {key:'explorador', ic:'🧭', label:'Explorador'}
+];
+function checkBadges(){
+  if(state.points>=50) state.badges.hidratado = true;
+  updateProfile();
+}
+function updateProfile(){
+  document.getElementById('p-points').textContent = state.points;
+  document.getElementById('p-streak').textContent = state.streak;
+  const cDone = Object.values(state.challengesDone).filter(Boolean).length;
+  document.getElementById('p-challenges').textContent = `${cDone}/4`;
+  const bDone = Object.values(state.badges).filter(Boolean).length;
+  document.getElementById('p-badges').textContent = `${bDone}/6`;
+
+  const level = Math.max(1, Math.floor(state.points/100)+1);
+  const xpInLevel = state.points % 100;
+  document.getElementById('profile-level').textContent = `Nivel ${level} — Explorador saludable`;
+  document.getElementById('level-fill').style.width = xpInLevel+'%';
+  document.getElementById('level-sub').textContent = `${xpInLevel} / 100 XP para el siguiente nivel`;
+
+  const badgesRow = document.getElementById('badges-row');
+  badgesRow.innerHTML='';
+  badgeDefs.forEach(b=>{
+    const earned = state.badges[b.key];
+    const el = document.createElement('div');
+    el.className='badge'+(earned?' earned':'');
+    el.title = b.label;
+    el.textContent = b.ic;
+    badgesRow.appendChild(el);
+  });
+  updateNavStats();
+}
+updateProfile();
+</script>
+</body>
+</html>
